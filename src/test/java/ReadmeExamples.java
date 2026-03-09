@@ -39,8 +39,6 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import static java.lang.String.format;
-
 @SuppressWarnings("ALL")
 public class ReadmeExamples {
 
@@ -308,10 +306,10 @@ public class ReadmeExamples {
     private void statsExample() {
         Statistics statistics = userDataLoader.getStatistics();
 
-        System.out.println(format("load : %d", statistics.getLoadCount()));
-        System.out.println(format("batch load: %d", statistics.getBatchLoadCount()));
-        System.out.println(format("cache hit: %d", statistics.getCacheHitCount()));
-        System.out.println(format("cache hit ratio: %d", statistics.getCacheHitRatio()));
+        System.out.println("load : %d".formatted(statistics.getLoadCount()));
+        System.out.println("batch load: %d".formatted(statistics.getBatchLoadCount()));
+        System.out.println("cache hit: %d".formatted(statistics.getCacheHitCount()));
+        System.out.println("cache hit ratio: %d".formatted(statistics.getCacheHitRatio()));
     }
 
     private void statsConfigExample() {
@@ -402,7 +400,7 @@ public class ReadmeExamples {
                 long then = System.currentTimeMillis();
                 return DataLoaderInstrumentationHelper.whenCompleted((result, err) -> {
                     long ms = System.currentTimeMillis() - then;
-                    System.out.println(format("dispatch time: %d ms", ms));
+                    System.out.println("dispatch time: %d ms".formatted(ms));
                 });
             }
 
@@ -411,7 +409,7 @@ public class ReadmeExamples {
                 long then = System.currentTimeMillis();
                 return DataLoaderInstrumentationHelper.whenCompleted((result, err) -> {
                     long ms = System.currentTimeMillis() - then;
-                    System.out.println(format("batch loader time: %d ms", ms));
+                    System.out.println("batch loader time: %d ms".formatted(ms));
                 });
             }
         };
