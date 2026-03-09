@@ -11,7 +11,7 @@ plugins {
     id 'maven-publish'
     id 'signing'
     id 'groovy'
-    id 'biz.aQute.bnd.builder' version '7.1.0'
+    id 'biz.aQute.bnd.builder' version '7.2.0'
     id 'io.github.gradle-nexus.publish-plugin' version '2.0.0'
     id 'com.github.ben-manes.versions' version '0.53.0'
     id "me.champeau.jmh" version "0.7.3"
@@ -97,8 +97,8 @@ dependencies {
     api "org.jspecify:jspecify:1.0.0"
 
     // this is needed for the idea jmh plugin to work correctly
-    jmh 'org.openjdk.jmh:jmh-core:1.37'
-    jmh 'org.openjdk.jmh:jmh-generator-annprocess:1.37'
+    jmh 'org.openjdk.jmh:jmh-core:1.38'
+    jmh 'org.openjdk.jmh:jmh-generator-annprocess:1.38'
 
     errorprone 'com.uber.nullaway:nullaway:0.12.15'
     errorprone 'com.google.errorprone:error_prone_core:2.48.0'
