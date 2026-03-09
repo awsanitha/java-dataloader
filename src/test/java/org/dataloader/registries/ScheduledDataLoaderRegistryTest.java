@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 import static org.awaitility.Awaitility.await;
-import static org.awaitility.Duration.TWO_SECONDS;
+import static java.time.Duration.ofSeconds;
 import static org.dataloader.fixtures.TestKit.snooze;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
@@ -311,7 +311,7 @@ public class ScheduledDataLoaderRegistryTest {
         int count = registry.dispatchAllWithCount();
         assertThat(count, equalTo(1));
 
-        await().atMost(TWO_SECONDS).untilAtomic(done, is(true));
+        await().atMost(ofSeconds(2)).untilAtomic(done, is(true));
 
         registry.close();
     }
@@ -343,7 +343,7 @@ public class ScheduledDataLoaderRegistryTest {
         assertThat(count, equalTo(1));
 
         try {
-            await().atMost(TWO_SECONDS).untilAtomic(done, is(true));
+            await().atMost(ofSeconds(2)).untilAtomic(done, is(true));
             fail("This should not have completed but rather timed out");
         } catch (ConditionTimeoutException expected) {
         }

@@ -16,7 +16,7 @@
 
 package org.dataloader;
 
-import org.awaitility.Duration;
+import java.time.Duration;
 import org.dataloader.fixtures.CustomCacheMap;
 import org.dataloader.fixtures.JsonObject;
 import org.dataloader.fixtures.User;
@@ -1183,7 +1183,7 @@ public class DataLoaderTest {
         CompletableFuture<String> cf4 = identityLoader.load("D");
         identityLoader.dispatch();
 
-        await().atMost(Duration.FIVE_SECONDS).until(() -> areAllDone(cf1, cf2, cf3, cf4));
+        await().atMost(Duration.ofSeconds(5)).until(() -> areAllDone(cf1, cf2, cf3, cf4));
 
         if (factory.unwrap() instanceof ListDataLoaderFactory) {
             assertThat(cause(cf1), instanceOf(DataLoaderAssertionException.class));
@@ -1217,7 +1217,7 @@ public class DataLoaderTest {
         CompletableFuture<String> cf3 = identityLoader.load("C");
         CompletableFuture<String> cf4 = identityLoader.load("D");
         identityLoader.dispatch();
-        await().atMost(Duration.FIVE_SECONDS).until(() -> areAllDone(cf1, cf2, cf3, cf4));
+        await().atMost(Duration.ofSeconds(5)).until(() -> areAllDone(cf1, cf2, cf3, cf4));
 
 
         if (factory.unwrap() instanceof ListDataLoaderFactory) {
@@ -1244,7 +1244,7 @@ public class DataLoaderTest {
         identityLoader.loadMany(List.of(3, 4), List.of("ctx3", "ctx4"));
 
         CompletableFuture<List<Integer>> cf = identityLoader.dispatch();
-        await().atMost(Duration.FIVE_SECONDS).until(cf::isDone);
+        await().atMost(Duration.ofSeconds(5)).until(cf::isDone);
 
         assertThat(cf.toCompletableFuture().join(), equalTo(asList(1, 2, 3, 4)));
 
