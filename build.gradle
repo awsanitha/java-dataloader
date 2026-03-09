@@ -1,6 +1,7 @@
 import net.ltgt.gradle.errorprone.CheckSeverity
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.dsl.jvm.JvmTargetValidationMode
 
 import java.text.SimpleDateFormat
 
@@ -24,7 +25,7 @@ plugins {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
@@ -32,7 +33,7 @@ kotlin {
     compilerOptions {
         apiVersion = KotlinVersion.KOTLIN_2_0
         languageVersion = KotlinVersion.KOTLIN_2_0
-        jvmTarget = JvmTarget.JVM_11
+        jvmTarget = JvmTarget.JVM_24
         javaParameters = true
         freeCompilerArgs = [
                 '-Xemit-jvm-type-annotations',
@@ -108,7 +109,7 @@ dependencies {
 }
 
 tasks.withType(JavaCompile) {
-    options.release = 11
+    options.release = 25
     options.errorprone {
         disableAllChecks = true
         check("NullAway", CheckSeverity.ERROR)
@@ -125,6 +126,12 @@ tasks.withType(JavaCompile) {
             disable("NullAway")
         }
     }
+}
+
+// Kotlin test code targets JVM 24 (highest supported by Kotlin 2.2.x),
+// so align test Java compilation to match
+tasks.named('compileTestJava') {
+    options.release = 24
 }
 
 
