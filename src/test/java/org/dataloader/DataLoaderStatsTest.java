@@ -287,29 +287,29 @@ public class DataLoaderStatsTest {
 
         loader.load("key", "keyContext");
         assertThat(statisticsCollector.incrementLoadCountStatisticsContexts, hasSize(1));
-        assertThat(statisticsCollector.incrementLoadCountStatisticsContexts.get(0).getKey(), equalTo("key"));
-        assertThat(statisticsCollector.incrementLoadCountStatisticsContexts.get(0).getCallContext(), equalTo("keyContext"));
+        assertThat(statisticsCollector.incrementLoadCountStatisticsContexts.getFirst().getKey(), equalTo("key"));
+        assertThat(statisticsCollector.incrementLoadCountStatisticsContexts.getFirst().getCallContext(), equalTo("keyContext"));
 
         loader.load("key", "keyContext");
         assertThat(statisticsCollector.incrementCacheHitCountStatisticsContexts, hasSize(1));
-        assertThat(statisticsCollector.incrementCacheHitCountStatisticsContexts.get(0).getKey(), equalTo("key"));
-        assertThat(statisticsCollector.incrementCacheHitCountStatisticsContexts.get(0).getCallContext(), equalTo("keyContext"));
+        assertThat(statisticsCollector.incrementCacheHitCountStatisticsContexts.getFirst().getKey(), equalTo("key"));
+        assertThat(statisticsCollector.incrementCacheHitCountStatisticsContexts.getFirst().getCallContext(), equalTo("keyContext"));
 
         loader.dispatch();
         assertThat(statisticsCollector.incrementBatchLoadCountByStatisticsContexts, hasSize(1));
-        assertThat(statisticsCollector.incrementBatchLoadCountByStatisticsContexts.get(0).getKeys(), equalTo(singletonList("key")));
-        assertThat(statisticsCollector.incrementBatchLoadCountByStatisticsContexts.get(0).getCallContexts(), equalTo(singletonList("keyContext")));
+        assertThat(statisticsCollector.incrementBatchLoadCountByStatisticsContexts.getFirst().getKeys(), equalTo(singletonList("key")));
+        assertThat(statisticsCollector.incrementBatchLoadCountByStatisticsContexts.getFirst().getCallContexts(), equalTo(singletonList("keyContext")));
 
         loader.load("exception", "exceptionKeyContext");
         loader.dispatch();
         assertThat(statisticsCollector.incrementBatchLoadExceptionCountStatisticsContexts, hasSize(1));
-        assertThat(statisticsCollector.incrementBatchLoadExceptionCountStatisticsContexts.get(0).getKeys(), equalTo(singletonList("exception")));
-        assertThat(statisticsCollector.incrementBatchLoadExceptionCountStatisticsContexts.get(0).getCallContexts(), equalTo(singletonList("exceptionKeyContext")));
+        assertThat(statisticsCollector.incrementBatchLoadExceptionCountStatisticsContexts.getFirst().getKeys(), equalTo(singletonList("exception")));
+        assertThat(statisticsCollector.incrementBatchLoadExceptionCountStatisticsContexts.getFirst().getCallContexts(), equalTo(singletonList("exceptionKeyContext")));
 
         loader.load("error", "errorKeyContext");
         loader.dispatch();
         assertThat(statisticsCollector.incrementLoadErrorCountStatisticsContexts, hasSize(1));
-        assertThat(statisticsCollector.incrementLoadErrorCountStatisticsContexts.get(0).getKey(), equalTo("error"));
-        assertThat(statisticsCollector.incrementLoadErrorCountStatisticsContexts.get(0).getCallContext(), equalTo("errorKeyContext"));
+        assertThat(statisticsCollector.incrementLoadErrorCountStatisticsContexts.getFirst().getKey(), equalTo("error"));
+        assertThat(statisticsCollector.incrementLoadErrorCountStatisticsContexts.getFirst().getCallContext(), equalTo("errorKeyContext"));
     }
 }

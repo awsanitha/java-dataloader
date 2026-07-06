@@ -338,9 +338,9 @@ class DataLoaderHelper<K, V> {
                         V value = values.get(idx);
                         Object callContext = callContexts.get(idx);
                         CompletableFuture<V> future = queuedFutures.get(idx);
-                        if (value instanceof Throwable) {
+                        if (value instanceof Throwable throwable) {
                             stats.incrementLoadErrorCount(new IncrementLoadErrorCountStatisticsContext<>(key, callContext));
-                            future.completeExceptionally((Throwable) value);
+                            future.completeExceptionally(throwable);
                             clearCacheKeys.add(keys.get(idx));
                         } else if (value instanceof Try) {
                             // we allow the batch loader to return a Try so we can better represent a computation
@@ -398,7 +398,7 @@ class DataLoaderHelper<K, V> {
         List<Object> keyContexts = singletonList(keyContext);
         List<CompletableFuture<V>> queuedFutures = singletonList(new CompletableFuture<>());
         return invokeLoader(keys, keyContexts, queuedFutures, cachingEnabled)
-                .thenApply(list -> list.get(0))
+                .thenApply(list -> list.getFirst())
                 .toCompletableFuture();
     }
 
