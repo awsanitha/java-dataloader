@@ -94,9 +94,9 @@ public class DataLoaderRegistry {
                 // replace it with the registry one
                 return mkInstrumentedDataLoader(existingDL, options, registryInstrumentation);
             }
-            if (existingInstrumentation instanceof ChainedDataLoaderInstrumentation) {
+            if (existingInstrumentation instanceof ChainedDataLoaderInstrumentation loaderInstrumentation) {
                 // avoids calling a chained inside a chained
-                DataLoaderInstrumentation newInstrumentation = ((ChainedDataLoaderInstrumentation) existingInstrumentation).prepend(registryInstrumentation);
+                DataLoaderInstrumentation newInstrumentation = loaderInstrumentation.prepend(registryInstrumentation);
                 return mkInstrumentedDataLoader(existingDL, options, newInstrumentation);
             } else {
                 DataLoaderInstrumentation newInstrumentation = new ChainedDataLoaderInstrumentation().add(registryInstrumentation).add(existingInstrumentation);
@@ -112,7 +112,7 @@ public class DataLoaderRegistry {
             return dataLoader.transform(b -> b.name(key));
         }
         assertState(key.equals(dataLoader.getName()),
-                () -> String.format("Data loader name '%s' is not the same as registered key '%s'", dataLoader.getName(), key));
+                () -> "Data loader name '%s' is not the same as registered key '%s'".formatted(dataLoader.getName(), key));
         return dataLoader;
     }
 
