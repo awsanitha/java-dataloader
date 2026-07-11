@@ -327,8 +327,7 @@ public class ScheduledDataLoaderRegistry extends DataLoaderRegistry implements A
          */
         public Builder registerAll(DataLoaderRegistry otherRegistry) {
             dataLoaders.putAll(otherRegistry.getDataLoadersMap());
-            if (otherRegistry instanceof ScheduledDataLoaderRegistry) {
-                ScheduledDataLoaderRegistry other = (ScheduledDataLoaderRegistry) otherRegistry;
+            if (otherRegistry instanceof ScheduledDataLoaderRegistry other) {
                 dataLoaderPredicates.putAll(other.dataLoaderPredicates);
             }
             return this;
