@@ -92,7 +92,7 @@ public class ChainedDataLoaderInstrumentation implements DataLoaderInstrumentati
             return DataLoaderInstrumentationHelper.noOpCtx();
         }
         if (instrumentations.size() == 1) {
-            return mapper.apply(instrumentations.get(0));
+            return mapper.apply(instrumentations.getFirst());
         }
         return new ChainedInstrumentationContext<>(dropNullContexts(mapper));
     }

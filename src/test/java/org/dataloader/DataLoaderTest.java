@@ -737,14 +737,14 @@ public class DataLoaderTest {
         identityLoader.load(keyB);
 
         identityLoader.dispatch().thenAccept(promisedValues -> {
-            assertThat(promisedValues.get(0), equalTo(keyA));
+            assertThat(promisedValues.getFirst(), equalTo(keyA));
             assertThat(promisedValues.get(1), equalTo(keyB));
         });
 
         assertThat(loadCalls.size(), equalTo(1));
-        assertThat(loadCalls.get(0).size(), equalTo(2));
-        assertThat(loadCalls.get(0).toArray()[0], equalTo(keyA));
-        assertThat(loadCalls.get(0).toArray()[1], equalTo(keyB));
+        assertThat(loadCalls.getFirst().size(), equalTo(2));
+        assertThat(loadCalls.getFirst().toArray()[0], equalTo(keyA));
+        assertThat(loadCalls.getFirst().toArray()[1], equalTo(keyB));
 
         // Caching
         identityLoader.clear(keyA);
@@ -755,7 +755,7 @@ public class DataLoaderTest {
         identityLoader.load(keyB);
 
         identityLoader.dispatch().thenAccept(promisedValues -> {
-            assertThat(promisedValues.get(0), equalTo(keyA));
+            assertThat(promisedValues.getFirst(), equalTo(keyA));
             assertThat(identityLoader.getCacheKey(keyB), equalTo(keyB));
         });
 
